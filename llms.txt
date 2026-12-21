@@ -36,3 +36,17 @@
 - Sitemap: https://extension-licenses.listingrail.com/sitemap.xml
 - Structured data: https://extension-licenses.listingrail.com/data/schema.json
 - Live snapshot: https://extension-licenses.listingrail.com/data/live-snapshot.json
+
+## Buyer guides
+- [Lifetime vs subscription break-even calculator: $29/$24 once vs monthly rates](https://extension-licenses.listingrail.com/lifetime-vs-subscription-break-even/)
+- [LeadSnap Pro vs folk CRM: $29 once vs $24-$80 per seat](https://extension-licenses.listingrail.com/leadsnap-vs-folk-crm/)
+- [TabVault Pro vs Workona: $29 local vs $7/mo cloud spaces](https://extension-licenses.listingrail.com/tabvault-vs-workona/)
+- [TabVault Pro vs Session Buddy: free local sessions vs daily backup](https://extension-licenses.listingrail.com/tabvault-vs-session-buddy/)
+- [QuickSave Pro vs Paste: $24 Chrome clipboard vs $89.99 lifetime](https://extension-licenses.listingrail.com/quicksave-vs-paste-clipboard/)
+- [Chrome extension pricing benchmarks dataset (Extmap census)](https://extension-licenses.listingrail.com/chrome-extension-pricing-benchmarks/)
+- [LeadSnap CSV export fields and JSON webhook reference](https://extension-licenses.listingrail.com/leadsnap-csv-export-and-webhook-reference/)
+- [TabVault JSON backup reference: daily file and restore fields](https://extension-licenses.listingrail.com/tabvault-json-backup-reference/)
+- [FocusGuard Pomodoro schedule guide: 8 free sessions and Pro ranges](https://extension-licenses.listingrail.com/focusguard-pomodoro-schedule-guide/)
+- [QuickSave /shortcut snippets reference: limits and labels](https://extension-licenses.listingrail.com/quicksave-snippets-shortcuts-reference/)
+- [Gumroad VAT receipt and license activation steps](https://extension-licenses.listingrail.com/gumroad-vat-receipt-activation-guide/)
+- [Free vs Pro limits for all four extensions](https://extension-licenses.listingrail.com/free-vs-pro-limits-four-extensions/)

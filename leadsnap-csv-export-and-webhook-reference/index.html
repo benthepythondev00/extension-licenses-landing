@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LeadSnap CSV export fields and JSON webhook reference</title>
+  <meta name="description" content="Reference for LeadSnap lead capture: the 5-stage pipeline, CSV/JSON fields, duplicate keys, the 3 template variables, and the one-click JSON webhook to Zapier, Make or n8n.">
+  <link rel="canonical" href="https://extension-licenses.listingrail.com/leadsnap-csv-export-and-webhook-reference/">
+  <meta property="og:url" content="https://extension-licenses.listingrail.com/leadsnap-csv-export-and-webhook-reference/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LeadSnap CSV export fields and JSON webhook reference">
+  <meta property="og:description" content="Reference for LeadSnap lead capture: the 5-stage pipeline, CSV/JSON fields, duplicate keys, the 3 template variables, and the one-click JSON webhook to Zapier, Make or n8n.">
+  <meta property="og:image" content="https://extension-licenses.listingrail.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#eff4fb">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script>window.dataLayer = window.dataLayer || []; window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});</script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PQG7BMFT"></script>
+  <script defer src="/app.js"></script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://extension-licenses.listingrail.com/leadsnap-csv-export-and-webhook-reference/#page",
+   "url": "https://extension-licenses.listingrail.com/leadsnap-csv-export-and-webhook-reference/",
+   "name": "LeadSnap CSV export fields and JSON webhook reference",
+   "description": "Reference for LeadSnap lead capture: the 5-stage pipeline, CSV/JSON fields, duplicate keys, the 3 template variables, and the one-click JSON webhook to Zapier, Make or n8n.",
+   "isPartOf": {
+    "@id": "https://extension-licenses.listingrail.com/#website"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "LeadSnap Pro",
+   "applicationCategory": "BrowserApplication",
+   "operatingSystem": "Google Chrome",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "name": "LeadSnap Pro lifetime license",
+    "price": "29",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://benthepythondev.gumroad.com/l/qvbpox"
+   }
+  },
+  {
+   "@type": "Dataset",
+   "name": "LeadSnap CSV export fields and JSON webhook reference",
+   "description": "Reference for LeadSnap lead capture: the 5-stage pipeline, CSV/JSON fields, duplicate keys, the 3 template variables, and the one-click JSON webhook to Zapier, Make or n8n.",
+   "url": "https://extension-licenses.listingrail.com/leadsnap-csv-export-and-webhook-reference/",
+   "creator": {
+    "@type": "Organization",
+    "name": "benthepythondev"
+   },
+   "dateModified": "2026-12-20",
+   "license": "https://extension-licenses.listingrail.com/"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Which fields does a LeadSnap CSV row contain?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Name, email, phone, company, LinkedIn URL and source page, plus Pro deal value and address fields, exported as UTF-8 CSV or JSON with the pipeline stage."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does LeadSnap detect duplicates?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "By email, by profile URL, or by name plus company \u2014 3 keys \u2014 and Pro merges duplicates with one click."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What variables can outreach templates use?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Three variables: {{first_name}}, {{company}} and {{source}}, filled from the saved lead record when you send."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where can the JSON webhook push a lead?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "To Zapier, Make or n8n with one click, sending the saved lead record as JSON while the original stays in Chrome local storage."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body data-utm-source="benthepythondev" data-utm-medium="landing" data-utm-campaign="chrome_extension_lifetime_licenses">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header frame">
+  <div class="brand">Chrome Extension<br>Lifetime Licenses</div>
+  <nav aria-label="Main">
+    <a href="https://extension-licenses.listingrail.com/#licenses">Extensions</a><a href="https://extension-licenses.listingrail.com/#pricing">Pricing</a>
+    <a href="https://extension-licenses.listingrail.com/#compare">Compare</a><a href="https://extension-licenses.listingrail.com/#faq">FAQ</a>
+  </nav>
+  <a class="action" href="https://extension-licenses.listingrail.com/#pricing">Get a license</a>
+</header>
+<main id="main">
+<article class="sheet">
+  <div class="frame">
+    <p><a href="https://extension-licenses.listingrail.com/">Chrome Extension Lifetime Licenses</a> · Prices read 2026-12-20</p>
+    <h1>LeadSnap export reference: CSV fields, pipeline stages and webhook payload</h1>
+    <p>LeadSnap captures the contact text you highlight on any page — name, email, phone, company, LinkedIn URL and source page — and stores the record locally in Chrome. This reference lists the export surface a buyer needs before paying $29: the pipeline stages, the CSV and JSON fields, the duplicate-detection keys, and the webhook that pushes a lead to Zapier, Make or n8n. Prices and limits were read 2026-12-20.</p>
+  <h2>Pipeline and record fields</h2>
+  <table><caption>LeadSnap record structure</caption><thead><tr><th>Element</th><th>Values</th></tr></thead><tbody>
+  <tr><td>Pipeline stages (5)</td><td>New, Contacted, Proposal, Won, Lost</td></tr>
+  <tr><td>Core fields</td><td>Name, email, phone, company, LinkedIn URL, source page</td></tr>
+  <tr><td>Pro-added fields</td><td>Deal value, address, notes, tags</td></tr>
+  <tr><td>Exports</td><td>UTF-8 CSV and JSON</td></tr>
+  <tr><td>Duplicate keys (3)</td><td>Email, profile URL, or name + company</td></tr>
+  <tr><td>Template variables (3)</td><td>{{first_name}}, {{company}}, {{source}}</td></tr></tbody></table>
+  <p>A sample exported row carries the stage “Proposal”, the fields above, and the source page the highlight came from, so a CSV opened in a spreadsheet keeps the origin of every lead. The duplicate finder merges on any of the 3 keys with one click, which matters when the same person is captured once from a directory listing and again from a profile page.</p>
+  <h2>Free tier, Pro tier and the webhook</h2>
+  <p>The free tier includes a 7-day Pro trial with no card and up to 25 saved leads forever, with right-click capture, the 5-stage pipeline, search, notes, tags and CSV/JSON export already switched on. Pro at $29 removes the 25-lead cap and adds unlimited local leads, duplicate merge, email outreach templates built from the 3 variables, follow-up reminders counted in the toolbar badge with Chrome notifications, and the one-click JSON webhook push. That webhook is the bridge a solo seller uses to hand a captured lead to Zapier, Make or n8n without retyping any of the fields, while the lead itself remains in local Chrome storage until you export or push it.</p>
+  <h2>A worked week at the free cap</h2>
+    <h2>Days to reach the 25-lead free cap, by capture rate</h2>
+  <table><caption>Worked arithmetic from the published free cap of 25 saved leads</caption><thead><tr><th>Leads captured per day</th><th>Days until the 25-lead free cap</th><th>Leads after 30 days without Pro</th></tr></thead><tbody>
+  <tr><td>1</td><td>25 days</td><td>25 (cap reached)</td></tr><tr><td>2</td><td>13 days</td><td>25 (cap reached)</td></tr><tr><td>3</td><td>9 days</td><td>25 (cap reached)</td></tr>
+  <tr><td>5</td><td>5 days</td><td>25 (cap reached)</td></tr><tr><td>10</td><td>3 days</td><td>25 (cap reached)</td></tr><tr><td>25</td><td>1 day</td><td>25 (cap reached)</td></tr></tbody></table>
+  <p>The 7-day trial covers the first week of any of these rates, so a 1-per-day capturer meets the cap on day 25, a 2-per-day capturer on day 13, a 3-per-day capturer on day 9, a 5-per-day capturer on day 5, a 10-per-day capturer on day 3 and a 25-per-day capturer on day 1. Trial days 1 through 7 are included in the trial either way; the cap is a count of 25 stored leads, not a calendar deadline.</p>
+
+  <p>At 5 captured leads per working day, the 25-lead free cap fills in 5 days — inside the 7-day trial window — which is exactly when the pricing question becomes real. At 25 leads per day the cap fills in a single day; at 2 per day it takes 13 days. Pro removes the arithmetic by making the stored count unlimited, and the CSV export keeps working at any count because the file is generated from local storage on demand. If you outgrow local storage entirely, the JSON webhook export is the exit path to a hosted CRM of your choice.</p><h2>Leads accumulated over 7 and 30 days, by daily capture rate</h2><table><caption>Worked arithmetic: leads per day multiplied by 7 and by 30, before the free 25-lead cap</caption><thead><tr><th>Leads per day</th><th>After 7 days</th><th>After 30 days</th><th>Day the 25-lead free cap is reached</th></tr></thead><tbody><tr><td>1</td><td>7</td><td>30</td><td>25</td></tr><tr><td>2</td><td>14</td><td>60</td><td>13</td></tr><tr><td>3</td><td>21</td><td>90</td><td>9</td></tr><tr><td>4</td><td>28</td><td>120</td><td>7</td></tr><tr><td>5</td><td>35</td><td>150</td><td>5</td></tr><tr><td>6</td><td>42</td><td>180</td><td>5</td></tr><tr><td>7</td><td>49</td><td>210</td><td>4</td></tr><tr><td>8</td><td>56</td><td>240</td><td>4</td></tr><tr><td>9</td><td>63</td><td>270</td><td>3</td></tr><tr><td>10</td><td>70</td><td>300</td><td>3</td></tr><tr><td>11</td><td>77</td><td>330</td><td>3</td></tr><tr><td>12</td><td>84</td><td>360</td><td>3</td></tr></tbody></table><p>All figures in the table above are arithmetic computed from the published prices, caps and cadences cited on this page, read 2026-12-20 unless a different check date is stated.</p>
+    <p><a class="button market" target="_blank" rel="noopener" href="https://benthepythondev.gumroad.com/l/qvbpox">Buy LeadSnap Pro lifetime for $29 on Gumroad</a> <a href="https://chromewebstore.google.com/detail/gbcdideigiiielaaiddamlbdomncabfk" target="_blank" rel="noopener">Install LeadSnap free</a></p>
+    <h2>Questions buyers ask on this page</h2>
+    <details><summary>Which fields does a LeadSnap CSV row contain?</summary><p>Name, email, phone, company, LinkedIn URL and source page, plus Pro deal value and address fields, exported as UTF-8 CSV or JSON with the pipeline stage.</p></details><details><summary>How does LeadSnap detect duplicates?</summary><p>By email, by profile URL, or by name plus company — 3 keys — and Pro merges duplicates with one click.</p></details><details><summary>What variables can outreach templates use?</summary><p>Three variables: {{first_name}}, {{company}} and {{source}}, filled from the saved lead record when you send.</p></details><details><summary>Where can the JSON webhook push a lead?</summary><p>To Zapier, Make or n8n with one click, sending the saved lead record as JSON while the original stays in Chrome local storage.</p></details>
+    
+    <nav aria-label="Related guides"><h2>Related license guides</h2><ul><li><a href="https://extension-licenses.listingrail.com/leadsnap-vs-folk-crm/">LeadSnap vs folk CRM comparison</a></li><li><a href="https://extension-licenses.listingrail.com/free-vs-pro-limits-four-extensions/">Free vs Pro limits for all four extensions</a></li><li><a href="https://extension-licenses.listingrail.com/gumroad-vat-receipt-activation-guide/">Gumroad VAT receipt and activation steps</a></li><li><a href="https://extension-licenses.listingrail.com/">All lifetime licenses and prices</a></li></ul></nav>
+    <p>Gumroad is the merchant of record for Gumroad purchases and issues the VAT or sales-tax receipt automatically. Direct Stripe checkout inside each extension grants the same lifetime Pro access. Independent extensions by benthepythondev; not affiliated with Google or the Chrome Web Store.</p>
+  </div>
+</article>
+</main>
+<footer class="frame">
+  <div><div class="brand">Chrome Extension<br>Lifetime Licenses</div>
+  <p>Independent Chrome extensions by benthepythondev. Not affiliated with or endorsed by Google or the Chrome Web Store.</p>
+  <a href="mailto:benthepythondev0@gmail.com">benthepythondev0@gmail.com</a></div>
+  <div><a href="/llms.txt">Site guide</a> <a href="/sitemap.xml">Sitemap</a></div>
+</footer>
+</body>
+</html>

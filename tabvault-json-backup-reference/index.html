@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TabVault JSON backup reference: daily file, fields and restore</title>
+  <meta name="description" content="TabVault writes a daily JSON backup to Downloads/TabVault/ and autosaves every 15 minutes. Reference for backup fields, tab-group data, session caps and restore behaviour.">
+  <link rel="canonical" href="https://extension-licenses.listingrail.com/tabvault-json-backup-reference/">
+  <meta property="og:url" content="https://extension-licenses.listingrail.com/tabvault-json-backup-reference/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TabVault JSON backup reference: daily file, fields and restore">
+  <meta property="og:description" content="TabVault writes a daily JSON backup to Downloads/TabVault/ and autosaves every 15 minutes. Reference for backup fields, tab-group data, session caps and restore behaviour.">
+  <meta property="og:image" content="https://extension-licenses.listingrail.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#eff4fb">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script>window.dataLayer = window.dataLayer || []; window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});</script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PQG7BMFT"></script>
+  <script defer src="/app.js"></script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://extension-licenses.listingrail.com/tabvault-json-backup-reference/#page",
+   "url": "https://extension-licenses.listingrail.com/tabvault-json-backup-reference/",
+   "name": "TabVault JSON backup reference: daily file, fields and restore",
+   "description": "TabVault writes a daily JSON backup to Downloads/TabVault/ and autosaves every 15 minutes. Reference for backup fields, tab-group data, session caps and restore behaviour.",
+   "isPartOf": {
+    "@id": "https://extension-licenses.listingrail.com/#website"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "TabVault Pro",
+   "applicationCategory": "BrowserApplication",
+   "operatingSystem": "Google Chrome",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "name": "TabVault Pro lifetime license",
+    "price": "29",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://benthepythondev.gumroad.com/l/jxujuh"
+   }
+  },
+  {
+   "@type": "Dataset",
+   "name": "TabVault JSON backup reference: daily file, fields and restore",
+   "description": "TabVault writes a daily JSON backup to Downloads/TabVault/ and autosaves every 15 minutes. Reference for backup fields, tab-group data, session caps and restore behaviour.",
+   "url": "https://extension-licenses.listingrail.com/tabvault-json-backup-reference/",
+   "creator": {
+    "@type": "Organization",
+    "name": "benthepythondev"
+   },
+   "dateModified": "2026-12-20",
+   "license": "https://extension-licenses.listingrail.com/"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Where does TabVault write its daily backup?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "To Downloads/TabVault/tabvault-backup-latest.json on your own disk, outside the Chrome profile, so it survives a reinstall."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many autosaves happen in an 8-hour workday?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "32 timed saves at one every 15 minutes, plus a save on every window close, and the daily JSON backup at the end of the calendar day."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What tab-group data survives a TabVault restore?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Group name, color, collapsed state and pinned tabs are preserved, so a grouped research set comes back as a group rather than a flat list."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does restoring close my current tabs?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not by default. Close current tabs on restore is a setting that ships off, so a normal restore adds the saved session alongside open tabs."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body data-utm-source="benthepythondev" data-utm-medium="landing" data-utm-campaign="chrome_extension_lifetime_licenses">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header frame">
+  <div class="brand">Chrome Extension<br>Lifetime Licenses</div>
+  <nav aria-label="Main">
+    <a href="https://extension-licenses.listingrail.com/#licenses">Extensions</a><a href="https://extension-licenses.listingrail.com/#pricing">Pricing</a>
+    <a href="https://extension-licenses.listingrail.com/#compare">Compare</a><a href="https://extension-licenses.listingrail.com/#faq">FAQ</a>
+  </nav>
+  <a class="action" href="https://extension-licenses.listingrail.com/#pricing">Get a license</a>
+</header>
+<main id="main">
+<article class="sheet">
+  <div class="frame">
+    <p><a href="https://extension-licenses.listingrail.com/">Chrome Extension Lifetime Licenses</a> · Prices read 2026-12-20</p>
+    <h1>TabVault backup reference: the daily JSON file and what restore preserves</h1>
+    <p>TabVault saves named Chrome tab sessions locally and backs them up outside the browser profile. This reference describes that backup surface: where the daily file lands, what a saved session contains, how often autosave writes, and what restore does to tabs that are already open. Facts read 2026-12-20; Pro is $29 once.</p>
+  <h2>Backup schedule in numbers</h2>
+  <table><caption>TabVault save and backup cadence</caption><thead><tr><th>Mechanism</th><th>Cadence or cap</th></tr></thead><tbody>
+  <tr><td>Timed autosave</td><td>Every 15 minutes — 96 writes across a full 24-hour day, 32 across an 8-hour workday</td></tr>
+  <tr><td>Window-close save</td><td>Every window close, for crash recovery</td></tr>
+  <tr><td>Daily backup file</td><td>Downloads/TabVault/tabvault-backup-latest.json, written daily</td></tr>
+  <tr><td>Free named sessions</td><td>Up to 5</td></tr>
+  <tr><td>Pro named sessions</td><td>Unlimited</td></tr>
+  <tr><td>Sample session shape</td><td>6 tabs, 2 pinned, 1 named tab group</td></tr></tbody></table>
+    <h2>Autosaves and backup files by period</h2>
+  <table><caption>Counted from the published 15-minute autosave and daily backup cadence</caption><thead><tr><th>Period</th><th>Timed autosaves</th><th>Daily JSON backup files</th></tr></thead><tbody>
+  <tr><td>1 hour</td><td>4</td><td>0</td></tr><tr><td>2 hours</td><td>8</td><td>0</td></tr><tr><td>4 hours</td><td>16</td><td>0</td></tr>
+  <tr><td>8-hour workday</td><td>32</td><td>1</td></tr><tr><td>12 hours</td><td>48</td><td>1</td></tr><tr><td>24 hours</td><td>96</td><td>1</td></tr>
+  <tr><td>7 days</td><td>672</td><td>7</td></tr><tr><td>30 days</td><td>2,880</td><td>30</td></tr><tr><td>90 days</td><td>8,640</td><td>90</td></tr>
+  <tr><td>365 days</td><td>35,040</td><td>365</td></tr></tbody></table>
+  <p>Window-close saves add to the timed column whenever a window closes mid-period; the daily file count needs only one successful write per calendar day, giving 7 files in a week, 30 in a month, 90 in a quarter and 365 in a year.</p>
+
+  <p>An 8-hour workday therefore produces 32 timed autosaves plus any window-close saves, and the day ends with the calendar-day JSON backup on disk. Because that file lives in Downloads rather than in the Chrome profile, deleting the profile or reinstalling Chrome does not delete the backup; importing the JSON rebuilds the sessions.</p>
+  <h2>What a saved session preserves</h2>
+  <p>Each session keeps its tabs with titles and URLs, pinned state, and native Chrome tab group membership including group name, color and collapsed or expanded state. The sample session used across our pages — “Client research”, 6 tabs with 2 pinned, inside a blue expanded “Proposals” group — is the shape a restore reproduces. Pro adds workspaces that group saved sessions by client, project or research topic, and automatic snapshots of every saved session so a bad restore can be rolled back to the previous snapshot.</p>
+  <h2>Restore behaviour and export</h2>
+  <p>Restoring merges the saved session into your current window by default. The “Close current tabs on restore” setting changes that to a replace operation and ships switched off, so the first restore you run never closes anything by surprise. Free already includes JSON export/import and the daily backup, so you can test the whole reference on this page without paying; the $29 Pro license removes the 5-session cap and adds workspaces and snapshots. Search runs across saved session names and tab titles, which is how a 6-tab research set from months ago is found again.</p><h2>Autosaves counted hour by hour</h2><table><caption>Timed 15-minute autosaves accumulated from hour 1 to hour 24, counted from the published cadence</caption><thead><tr><th>Hour</th><th>Autosaves so far today</th><th>Backup files written</th></tr></thead><tbody><tr><td>1</td><td>4</td><td>0</td></tr><tr><td>2</td><td>8</td><td>0</td></tr><tr><td>3</td><td>12</td><td>0</td></tr><tr><td>4</td><td>16</td><td>0</td></tr><tr><td>5</td><td>20</td><td>0</td></tr><tr><td>6</td><td>24</td><td>0</td></tr><tr><td>7</td><td>28</td><td>0</td></tr><tr><td>8</td><td>32</td><td>0</td></tr><tr><td>9</td><td>36</td><td>0</td></tr><tr><td>10</td><td>40</td><td>0</td></tr><tr><td>11</td><td>44</td><td>0</td></tr><tr><td>12</td><td>48</td><td>0</td></tr><tr><td>13</td><td>52</td><td>0</td></tr><tr><td>14</td><td>56</td><td>0</td></tr><tr><td>15</td><td>60</td><td>0</td></tr><tr><td>16</td><td>64</td><td>0</td></tr><tr><td>17</td><td>68</td><td>0</td></tr><tr><td>18</td><td>72</td><td>0</td></tr><tr><td>19</td><td>76</td><td>0</td></tr><tr><td>20</td><td>80</td><td>0</td></tr><tr><td>21</td><td>84</td><td>0</td></tr><tr><td>22</td><td>88</td><td>0</td></tr><tr><td>23</td><td>92</td><td>0</td></tr><tr><td>24</td><td>96</td><td>1</td></tr></tbody></table><p>All figures in the table above are arithmetic computed from the published prices, caps and cadences cited on this page, read 2026-12-20 unless a different check date is stated.</p>
+    <p><a class="button market" target="_blank" rel="noopener" href="https://benthepythondev.gumroad.com/l/jxujuh">Buy TabVault Pro lifetime for $29 on Gumroad</a> <a href="https://chromewebstore.google.com/detail/abnclgimbelipkonifmbdbkkelloadmf" target="_blank" rel="noopener">Install TabVault free</a></p>
+    <h2>Questions buyers ask on this page</h2>
+    <details><summary>Where does TabVault write its daily backup?</summary><p>To Downloads/TabVault/tabvault-backup-latest.json on your own disk, outside the Chrome profile, so it survives a reinstall.</p></details><details><summary>How many autosaves happen in an 8-hour workday?</summary><p>32 timed saves at one every 15 minutes, plus a save on every window close, and the daily JSON backup at the end of the calendar day.</p></details><details><summary>What tab-group data survives a TabVault restore?</summary><p>Group name, color, collapsed state and pinned tabs are preserved, so a grouped research set comes back as a group rather than a flat list.</p></details><details><summary>Does restoring close my current tabs?</summary><p>Not by default. Close current tabs on restore is a setting that ships off, so a normal restore adds the saved session alongside open tabs.</p></details>
+    
+    <nav aria-label="Related guides"><h2>Related license guides</h2><ul><li><a href="https://extension-licenses.listingrail.com/tabvault-vs-workona/">TabVault vs Workona comparison</a></li><li><a href="https://extension-licenses.listingrail.com/tabvault-vs-session-buddy/">TabVault vs Session Buddy comparison</a></li><li><a href="https://extension-licenses.listingrail.com/free-vs-pro-limits-four-extensions/">Free vs Pro limits for all four extensions</a></li><li><a href="https://extension-licenses.listingrail.com/">All lifetime licenses and prices</a></li></ul></nav>
+    <p>Gumroad is the merchant of record for Gumroad purchases and issues the VAT or sales-tax receipt automatically. Direct Stripe checkout inside each extension grants the same lifetime Pro access. Independent extensions by benthepythondev; not affiliated with Google or the Chrome Web Store.</p>
+  </div>
+</article>
+</main>
+<footer class="frame">
+  <div><div class="brand">Chrome Extension<br>Lifetime Licenses</div>
+  <p>Independent Chrome extensions by benthepythondev. Not affiliated with or endorsed by Google or the Chrome Web Store.</p>
+  <a href="mailto:benthepythondev0@gmail.com">benthepythondev0@gmail.com</a></div>
+  <div><a href="/llms.txt">Site guide</a> <a href="/sitemap.xml">Sitemap</a></div>
+</footer>
+</body>
+</html>
