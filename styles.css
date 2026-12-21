@@ -1,0 +1,313 @@
+@font-face {
+  font-family: Archivo;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/fonts/archivo.woff2) format("woff2");
+}
+
+:root {
+  color-scheme: light;
+  --ground: #eff4fb;
+  --sheet: #fff;
+  --panel: #e0eafa;
+  --ink: #122037;
+  --muted: #394c66;
+  --blue: #144fce;
+  --hover: #0c399b;
+  --line: #c3d1e4;
+  --gap: clamp(1.25rem, 5vw, 5rem);
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, figure, dl, dd, fieldset, legend { margin: 0 }
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 1.0625rem/1.53 Archivo, sans-serif;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+::selection { background: #ffde83; color: #122037 }
+.frame { width: min(76rem, 100% - var(--gap) * 2); margin-inline: auto }
+h1, h2, h3, legend { font-weight: 740; line-height: 1.03; letter-spacing: -.04em; text-wrap: balance }
+h1 { font-size: clamp(2rem, 3.8vw, 3.125rem) }
+h2 { font-size: clamp(2rem, 3.65vw, 3rem) }
+h3 { font-size: clamp(1.875rem, 3vw, 2.75rem) }
+p { max-width: 67ch; text-wrap: pretty }
+a, summary, label, button, input[type=checkbox] { cursor: pointer; touch-action: manipulation }
+a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--blue);
+  font-weight: 570;
+  text-underline-offset: .22em;
+  text-decoration-thickness: .075em;
+  transition: color .16s, background-color .16s;
+}
+a:hover { color: var(--hover) }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px }
+.button, .action, #sample-email button {
+  justify-content: center;
+  text-decoration: none;
+  background: var(--blue);
+  color: var(--sheet);
+  padding: .92rem 1.3rem;
+  font: 630 1.02rem/1.32 Archivo, sans-serif;
+  text-align: center;
+  border: none;
+  border-radius: .4rem;
+  min-height: 48px;
+}
+.button:hover, #sample-email button:hover, .action:hover { background: var(--hover); color: var(--sheet) }
+.button:active, .action:active, button:active { transform: translateY(1px) }
+.skip-link { position: absolute; top: .6rem; left: 1rem; padding: 1rem; background: var(--sheet); z-index: 1 }
+.skip-link:not(:focus) { width: 0; height: 0; min-height: 0; padding: 0; overflow: hidden }
+.site-header, nav, .brand, .actions, .links, .snapshot, .sum { display: flex; align-items: center }
+.site-header { justify-content: space-between; gap: 1rem; padding-block: 1.75rem }
+.brand { gap: .75rem; font-size: 1.125rem; line-height: 1.02; letter-spacing: -.03em; font-weight: 745 }
+.brand::before { content: ""; width: 2.75rem; height: 2.75rem; background: url(/favicon.svg) center/contain no-repeat }
+nav { gap: clamp(1.25rem, 3vw, 2.7rem) }
+nav a { font-size: 1rem; color: var(--ink); text-decoration: none }
+nav a:hover { color: var(--blue); text-decoration: underline }
+.action { background: var(--ink); min-height: 44px; padding: .75rem 1.2rem }
+
+.intro, .extension, .samples, #faq {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: var(--gap);
+  align-items: center;
+}
+.intro { padding-block: clamp(2.5rem, 4vw, 4.25rem) 0 }
+.lede { font-size: clamp(1.125rem, 1.45vw, 1.25rem); color: var(--muted); margin: 1.6rem 0 2rem; max-width: 53ch }
+.actions, .links { flex-wrap: wrap; column-gap: 1.5rem; row-gap: .5rem }
+.demo { gap: .45rem; font-size: 1rem }
+.demo::after { content: ""; width: 1em; height: 1em; background: currentColor; clip-path: polygon(20% 14%,86% 14%,86% 80%,73% 80%,73% 37%,17% 93%,7% 83%,63% 27%,20% 27%) }
+.terms { margin-top: 1rem; font-size: 1rem; color: var(--muted) }
+.terms summary { width: fit-content; gap: .75rem; font-weight: 500; padding-block: .4rem }
+.snapshot {
+  grid-column: 1/-1;
+  background: var(--panel);
+  padding: 1.15rem clamp(1.1rem, 3vw, 3rem);
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  font-size: 1rem;
+  font-weight: 570;
+}
+.snapshot span { padding-block: .45rem }
+.snapshot a { color: var(--muted); font-weight: 450 }
+
+/* A paper strip fed from the slot. The perforation separates the editable
+   items from their total, with the torn edge kept below the last line. */
+.printer {
+  --paper: #fff;
+  --slot: #103991;
+  --blue: #144fce;
+  --muted: #394c66;
+  background: #225edf url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='2' cy='2' r='1' fill='white' opacity='.23'/%3E%3C/svg%3E");
+  padding: 3.25rem clamp(1.5rem, 4.4vw, 4.25rem) 3.6rem;
+  border-radius: 1.1rem;
+  color: #122037;
+  color-scheme: light;
+}
+.receipt { position: relative; background: var(--paper); padding: 2rem clamp(1.25rem, 2.3vw, 2.25rem) 1.2rem }
+.receipt::before {
+  content: "";
+  position: absolute;
+  inset: -.65rem -1rem auto;
+  height: .7rem;
+  background: var(--slot);
+  border-radius: 1rem;
+}
+.receipt::after {
+  content: "";
+  position: absolute;
+  inset: calc(100% - 1px) 0 auto;
+  height: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='14'%3E%3Cpath d='M0 0H20V2L10 12 0 2Z' fill='white'/%3E%3C/svg%3E") top center/5% 100% repeat-x;
+}
+fieldset, legend { border: 0; min-width: 0; padding: 0 }
+legend { font-size: clamp(1.55rem, 2vw, 1.95rem); padding-bottom: 1.1rem }
+.receipt label {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: .85rem;
+  min-height: 4rem;
+  font-size: 1.125rem;
+  font-weight: 640;
+}
+input[type=checkbox] { margin: 0; width: 1.35rem; height: 1.35rem; accent-color: var(--blue) }
+.receipt small { display: block; font-size: .925rem; font-weight: 430; color: var(--muted); line-height: 1.3 }
+.receipt label:hover { color: var(--blue) }
+.receipt input:not(:checked) ~ span { color: var(--muted); font-weight: 450 }
+.receipt input:not(:checked) ~ span:last-child { text-decoration: line-through }
+.receipt-total {
+  display: flex;
+  gap: .45rem;
+  align-items: baseline;
+  padding-top: 1rem;
+  margin: 1.1rem 0 .4rem;
+  border-top: 2px dashed #b5c4d6;
+  font-weight: 560;
+}
+.receipt-total strong { margin-left: auto; font-size: 2.4rem; letter-spacing: -.04em; line-height: 1.1 }
+.note { font-size: .93rem; margin: .85rem 0 .35rem; color: var(--muted) }
+
+#licenses, #compare, #faq, .sheet { padding-block: clamp(4rem, 8vw, 8rem) }
+.extension { padding-block: clamp(2.5rem, 5vw, 5rem); scroll-margin-top: 1rem }
+.extension:last-child { padding-bottom: 0 }
+.extension:nth-of-type(even) { grid-template-columns: 1fr 1.18fr }
+.extension:nth-of-type(even) figure { order: -1 }
+.features { padding-left: 1.25rem }
+.features li { margin-bottom: .65rem }
+.free-tier { color: var(--muted) }
+.price { margin: 1.65rem 0 .7rem; font-size: 1.15rem; font-weight: 650 }
+.links { margin-top: .5rem; font-size: 1rem }
+.links a:last-child { color: var(--muted) }
+.app-fragment {
+  background: var(--sheet);
+  padding: clamp(1.5rem, 3.5vw, 3.5rem);
+  border-radius: .75rem;
+}
+figcaption { font-size: 1.45rem; font-weight: 670; letter-spacing: -.025em }
+dl { margin-block: 1.5rem }
+dl div { padding: .8rem 0; display: grid; grid-template-columns: 29% 1fr; gap: .75rem }
+dt { color: var(--muted) }
+dd { font-weight: 545 }
+.app-fragment small { font-size: .95rem; color: var(--muted) }
+#leadsnap dl div:first-child dd, #quicksave dt, #tabvault dl div:first-child dd { color: var(--blue); font-weight: 690 }
+#leadsnap dl div:first-child dd { background: var(--panel); width: fit-content; padding: .1rem .7rem; border-radius: .25rem }
+#quicksave dt { letter-spacing: -.02em; font-size: 1.25rem }
+#focusguard dl div:first-child { display: block; text-align: center; background: var(--ground); padding-block: 1.5rem }
+#focusguard dl div:first-child dd { font-size: clamp(3.5rem, 6vw, 5.2rem); color: var(--blue); line-height: 1; letter-spacing: -.045em }
+#tabvault dl div:first-child dd { font-size: 1.3rem }
+
+.sheet { background: var(--sheet) }
+table { width: 100%; text-align: left; border-collapse: collapse; font-size: 1rem }
+caption { text-align: left; color: var(--muted); padding-block: 1.2rem }
+th, td { padding: 1.3rem 1.1rem; vertical-align: top; border-bottom: 1px solid var(--line) }
+thead { background: var(--panel) }
+thead th { padding-block: .85rem }
+th:first-child { width: 19% }
+#pricing td:nth-child(2) { width: 19% }
+#pricing td:last-child a { display: flex; width: fit-content }
+#compare td:nth-child(2) { width: 23% }
+#compare tbody { background: var(--sheet) }
+#compare tbody a { justify-content: flex-start }
+#compare tbody tr:first-child a { display: flex; width: fit-content }
+.sum { font-size: 1.25rem; gap: 1rem; flex-wrap: wrap; font-weight: 580 }
+.sum strong { font-size: 1.65rem }
+.samples { align-items: start }
+.samples ul { padding: 0; list-style: none }
+.samples li { margin-bottom: .4rem }
+#sample-email .ie-cap-card {
+  background: var(--ground); color: var(--ink); padding: clamp(1.25rem, 3vw, 3rem);
+  font: inherit; max-width: none; margin: 0; border: 0; box-shadow: none; border-radius: .75rem;
+}
+#sample-email .ie-cap-title { font-size: 1.65rem; line-height: 1.1; color: var(--ink); font-weight: 690 }
+#sample-email .ie-cap-sub { font-size: 1rem; color: var(--muted); margin: 1rem 0 }
+#sample-email form { display: grid; gap: 1rem }
+#sample-email .ie-cap-input { font: inherit; min-width: 0; width: 100%; padding: .75rem; border-radius: .4rem; color: var(--ink); background: var(--sheet); border: 1px solid var(--muted) }
+#sample-email .ie-cap-input::placeholder { color: var(--muted) }
+#sample-email .ie-cap-consent { display: flex; gap: .75rem; align-items: flex-start; font-size: .95rem; color: var(--ink) }
+#sample-email input[type=checkbox] { flex: none; width: 1.35rem; height: 1.35rem; margin-top: 2px }
+.ie-cap-hp { display: none }
+#sample-email .ie-cap-msg { margin: 0; font-size: 1rem; color: var(--ink) }
+#sample-email .ie-cap-err { color: #ab2136 }
+#sample-email button:disabled { opacity: .7; cursor: wait }
+#faq { grid-template-columns: 1fr 2fr; align-items: start }
+summary { display: flex; gap: 1.5rem; align-items: center; justify-content: space-between; min-height: 48px; padding: 1rem 0; font-weight: 620; list-style: none }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; font-size: 1.45rem; line-height: 1; color: var(--blue) }
+details[open] > summary::after { content: "−" }
+details[open] > p { margin-top: .2rem }
+summary:hover { color: var(--blue) }
+#faq summary { padding-inline: 1rem }
+#faq details[open], #faq summary:hover { background: var(--sheet) }
+#faq details p { padding: 0 1rem 1.5rem }
+.extension summary { padding: .8rem 1rem; background: var(--panel) }
+footer { display: grid; gap: 2rem; grid-template-columns: 2fr 1fr auto; padding-bottom: 4rem; font-size: 1rem }
+footer p { max-width: 52ch; color: var(--muted) }
+footer a { display: flex; width: fit-content }
+
+@media (max-width: 62rem) {
+  .site-header { flex-wrap: wrap }
+  nav { order: 1; width: 100%; justify-content: space-between; gap: .5rem }
+  .intro, .extension, .extension:nth-of-type(even), .samples, #faq { grid-template-columns: 1fr }
+  .pitch { max-width: 46rem }
+  .printer, .app-fragment { width: min(100%, 36rem); justify-self: center }
+  .extension:nth-of-type(even) figure { order: 0 }
+  .snapshot { display: grid; grid-template-columns: 1fr 1fr }
+  #compare caption { display: block }
+  #compare table, #compare tbody, #compare td, #compare th { display: block; width: auto }
+  #compare tr { display: grid; grid-template-columns: 1fr 1fr; padding: 1.25rem; gap: 1rem; border-bottom: 1px solid var(--line) }
+  #compare td, #compare tbody th { border: none; padding: 0; width: auto }
+  #compare thead, #pricing thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+  #compare td:nth-child(2) { width: auto }
+  #pricing tr { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .75rem; border-bottom: 1px solid var(--line); padding-block: 1rem }
+  #pricing td, #pricing th:first-child, #pricing td:nth-child(2) { border: none; padding: 0; width: auto }
+  #pricing td:last-child { grid-column: 1/-1 }
+  footer { grid-template-columns: 1fr 1fr }
+  footer > div:first-child { grid-column: 1/-1 }
+}
+@media (max-width: 40rem) {
+  .site-header { padding-block: 1rem 0; gap: .8rem }
+  .brand { font-size: 1rem; gap: .55rem }
+  .brand::before { width: 2.3rem; height: 2.3rem }
+  nav a, .action { font-size: .92rem }
+  .action { padding-inline: .85rem }
+  .intro { padding-top: 2rem; gap: 1.5rem }
+  h1 { font-size: clamp(1.45rem, 7.3vw, 3rem) }
+  .lede { font-size: 1.077rem; margin: 1.25rem 0 }
+  .actions { justify-content: center }
+  .actions .button, .extension .button { width: 100% }
+  .terms { margin-top: .3rem }
+  .terms summary { margin-inline: auto }
+  .printer { padding: 2rem 1.4rem 2.4rem; border-radius: .65rem }
+  .receipt { padding: 1.45rem 1.1rem .8rem }
+  .receipt label { font-size: 1rem; gap: .6rem; min-height: 3.7rem }
+  .snapshot { font-size: .95rem; gap: 0 .5rem }
+  .snapshot a { font-size: .9rem }
+  .extension, .samples { gap: 2rem }
+  .links { display: grid }
+  .links .install, .samples li a { text-wrap: balance }
+  dl div { grid-template-columns: 1fr; gap: .25rem }
+  #quicksave dl div { grid-template-columns: 24% 1fr }
+  #compare tr { grid-template-columns: 1fr }
+  #compare th { font-size: 1.16rem }
+  #compare td:last-child::before { content: "Tradeoff"; display: block; margin-bottom: .35rem; font-weight: 650 }
+  footer { grid-template-columns: 1fr; gap: 1rem }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --ground: #101c30;
+    --sheet: #192940;
+    --panel: #243751;
+    --ink: #f0f5ff;
+    --muted: #bdcce1;
+    --line: #3a506d;
+    --blue: #9fc2ff;
+    --hover: #d3e4ff;
+  }
+  #sample-email .ie-cap-err { color: #ffabb7 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes print {
+    from { transform: translateY(-7px); opacity: .6 }
+    to { transform: none; opacity: 1 }
+  }
+  .receipt legend, .receipt label, .receipt-total, .receipt-total strong, .receipt .note {
+    animation: print .16s ease-out backwards;
+  }
+  .receipt label:nth-of-type(2) { animation-delay: 15ms }
+  .receipt label:nth-of-type(3) { animation-delay: 30ms }
+  .receipt label:nth-of-type(4) { animation-delay: 45ms }
+  .receipt-total, .receipt .note { animation-delay: 55ms }
+  .receipt-total strong { animation-delay: 80ms }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important }
+  .button:active, .action:active, button:active { transform: none }
+}

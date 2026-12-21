@@ -1,0 +1,38 @@
+# Chrome Extension Lifetime Licenses
+
+> Buy one-time lifetime Pro licenses for LeadSnap, QuickSave, FocusGuard and TabVault Chrome extensions, $24 to $29 via Gumroad with a VAT or tax invoice.
+
+## Main page
+- [Chrome Extension Lifetime Licenses](https://extension-licenses.listingrail.com/): One-time lifetime Pro licenses for LeadSnap, QuickSave, FocusGuard and TabVault Chrome extensions, sold through Gumroad as merchant of record.
+
+## Products and prices
+- LeadSnap Pro ($29 one-time, Gumroad): LeadSnap Pro is a one-time $29 lifetime license for our Manifest V3 lead capture and local CRM Chrome extension built for freelancers, consultants, and solo sellers who want to save contacts without a $24-$49/month SaaS CRM subscription. Chrome Web Store: https://chromewebstore.google.com/detail/gbcdideigiiielaaiddamlbdomncabfk Gumroad: https://benthepythondev.gumroad.com/l/qvbpox
+- QuickSave Pro ($24 one-time, Gumroad): QuickSave Pro is a one-time $24 lifetime license for our local-first Chrome clipboard history manager and /shortcut text snippets extension. Search past copies and paste reusable replies in one click with no account and no cloud upload. Chrome Web Store: https://chromewebstore.google.com/detail/mgkildppmolfbbidolkfcocfpnaopiak Gumroad: https://benthepythondev.gumroad.com/l/ubzssp
+- FocusGuard Pro ($29 one-time, Gumroad): FocusGuard Pro is a one-time $29 lifetime license for our Manifest V3 Pomodoro timer and break reminder Chrome extension with reliable pause, resume, custom intervals, and weekly focus stats. No account, no cloud sync, no tracking. Chrome Web Store: https://chromewebstore.google.com/detail/flabphbijkcfmdikjjnjhmgepfhmllhn Gumroad: https://benthepythondev.gumroad.com/l/zvmddp
+- TabVault Pro ($29 one-time, Gumroad): TabVault Pro is a one-time $29 lifetime license for our local-first Chrome tab session manager and tab organizer with native Chrome tab group restore, 15-minute crash-recovery autosave, and daily Downloads JSON backup. No account and no recurring subscription. Chrome Web Store: https://chromewebstore.google.com/detail/abnclgimbelipkonifmbdbkkelloadmf Gumroad: https://benthepythondev.gumroad.com/l/jxujuh
+
+## Free tiers
+- LeadSnap: Free tier includes a 7-day Pro trial (no card) and up to 25 saved leads forever with right-click capture, 5-stage pipeline, search, notes, tags, and CSV/JSON export.
+- QuickSave: Free tier includes 10 clipboard history items and 5 text snippets forever with search, starring, 6-second Undo bar, dark mode, and JSON export.
+- FocusGuard: Free tier includes 8 focus sessions per day, unlimited breaks, custom focus/break durations, working pause/resume/skip, desktop alerts, and light/dark/system themes.
+- TabVault: Free tier includes 15-minute autosave, window-close crash recovery, up to 5 named sessions, native Chrome tab group restore, search, JSON export/import, and daily Downloads backup.
+
+## Key facts
+- Prices read 2026-12-20. All four lifetime licenses total $111.
+- Gumroad acts as Merchant of Record and issues the VAT or sales-tax receipt automatically at checkout.
+- Direct Stripe checkout remains inside each extension as the primary checkout; the Gumroad license grants the same lifetime Pro access.
+- All four extensions store their data locally in Chrome extension storage and need no account.
+- Support: benthepythondev0@gmail.com
+- LeadSnap preview: https://benthepythondev00.github.io/leadsnap-extension/
+
+## Free sample guides
+- LeadSnap Pro Activation and Quick-Start Guide PDF: https://extension-licenses.listingrail.com/samples/leadsnap-activation-guide.pdf
+- QuickSave Pro Activation and Quick-Start Guide PDF: https://extension-licenses.listingrail.com/samples/quicksave-activation-guide.pdf
+- FocusGuard Pro Activation and Quick-Start Guide PDF: https://extension-licenses.listingrail.com/samples/focusguard-activation-guide.pdf
+- TabVault Pro Activation and Quick-Start Guide PDF: https://extension-licenses.listingrail.com/samples/tabvault-activation-guide.pdf
+
+## Crawlers
+- robots.txt allows Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot, PerplexityBot and Applebot.
+- Sitemap: https://extension-licenses.listingrail.com/sitemap.xml
+- Structured data: https://extension-licenses.listingrail.com/data/schema.json
+- Live snapshot: https://extension-licenses.listingrail.com/data/live-snapshot.json

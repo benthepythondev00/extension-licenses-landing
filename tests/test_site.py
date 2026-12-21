@@ -1,0 +1,193 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import pathlib
+import sys
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import verify_site  # noqa: E402
+
+PRODUCT = json.loads((DATA / "product.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((DATA / "schema.json").read_text(encoding="utf-8"))
+SNAPSHOT = json.loads((DATA / "live-snapshot.json").read_text(encoding="utf-8"))
+EXPECTED_SLUGS = ("leadsnap", "quicksave", "focusguard", "tabvault")
+EXPECTED_PRICES = {"leadsnap": 2900, "quicksave": 2400, "focusguard": 2900, "tabvault": 2900}
+
+
+class DataTests(unittest.TestCase):
+    def test_metadata_lengths_and_single_intent(self) -> None:
+        self.assertTrue(30 <= len(PRODUCT["title"]) <= 60, PRODUCT["title"])
+        self.assertTrue(120 <= len(PRODUCT["meta_description"]) <= 160, len(PRODUCT["meta_description"]))
+        self.assertIn("chrome extension", PRODUCT["title"].lower())
+        self.assertIn("lifetime", PRODUCT["title"].lower())
+        self.assertEqual(PRODUCT["canonical_url"], "https://extension-licenses.listingrail.com/")
+        self.assertEqual(PRODUCT["tracking"]["gtm_id"], "GTM-PQG7BMFT")
+        self.assertEqual(PRODUCT["capture"]["business"], "chrome-extension-licenses")
+        self.assertEqual(PRODUCT["capture"]["mode"], "inline")
+        self.assertEqual(PRODUCT["capture"]["target"], "#sample-email")
+        self.assertTrue(PRODUCT["capture"]["script_url"].endswith("/api/public/capture/widget.js"))
+        self.assertIn("unsubscribe", PRODUCT["capture"]["consent"].lower())
+        self.assertEqual(PRODUCT["snapshot_date"], "2026-12-20")
+
+    def test_extensions_match_canonical_storefront_prices(self) -> None:
+        extensions = PRODUCT["extensions"]
+        self.assertEqual(tuple(ext["slug"] for ext in extensions), EXPECTED_SLUGS)
+        self.assertEqual([ext["price_cents"] for ext in extensions], [EXPECTED_PRICES[s] for s in EXPECTED_SLUGS])
+        self.assertEqual([ext["price_usd"] for ext in extensions], ["$29", "$24", "$29", "$29"])
+        self.assertEqual(PRODUCT["pricing_notes"]["all_four_cents"], 11100)
+        self.assertEqual(PRODUCT["pricing_notes"]["all_four_usd"], "$111")
+        self.assertEqual(PRODUCT["pricing_notes"]["read_on"], "2026-12-20")
+        for ext in extensions:
+            self.assertTrue(ext["gumroad_url"].startswith("https://benthepythondev.gumroad.com/l/"))
+            self.assertTrue(ext["cws_url"].startswith("https://chromewebstore.google.com/detail/"))
+            self.assertEqual(len(ext["cws_id"]), 32)
+            self.assertGreaterEqual(len(ext["pro_features"]), 4)
+            self.assertTrue(ext["free_summary"])
+            self.assertEqual(len(ext["faq"]), 4)
+            self.assertTrue(ext["ui_sample"]["rows"])
+        # cross-check against the source module that also publishes the Gumroad listings
+        root = ROOT.parent
+        sys.path.insert(0, str(root))
+        from src.gumroad_storefront import EXTENSIONS  # noqa: PLC0415
+        import scripts.build_landing_data as build_data  # noqa: PLC0415
+
+        by_slug = {spec.slug: spec for spec in EXTENSIONS}
+        for ext in extensions:
+            spec = by_slug[ext["slug"]]
+            self.assertEqual(ext["price_cents"], spec.gumroad_price_cents)
+            self.assertEqual(ext["gumroad_url"], f"https://benthepythondev.gumroad.com/l/{build_data.GUMROAD_LIVE[spec.slug]['code']}")
+            self.assertEqual(ext["cws_id"], spec.cws_id)
+            self.assertEqual(ext["cws_url"], spec.cws_url)
+            self.assertEqual(ext["pro_features"], list(spec.pro_features))
+            self.assertEqual(ext["free_summary"], spec.free_summary)
+
+    def test_live_snapshot_matches_catalog(self) -> None:
+        rows = {row["slug"]: row for row in SNAPSHOT["gumroad_products"]}
+        self.assertEqual(SNAPSHOT["captured_on"], "2026-12-20")
+        self.assertEqual(set(rows), set(EXPECTED_SLUGS))
+        for ext in PRODUCT["extensions"]:
+            live = rows[ext["slug"]]
+            self.assertEqual(live["price_cents"], ext["price_cents"])
+            self.assertEqual(live["price_usd"], ext["price_usd"])
+            self.assertEqual(live["url"], ext["gumroad_url"])
+            self.assertEqual(live["gumroad_product_id"], ext["gumroad_product_id"])
+            self.assertTrue(live["published"])
+            self.assertEqual(live["page_status"], 200)
+            self.assertTrue(live["page_mentions_name_and_price"])
+        self.assertEqual(SNAPSHOT["license_verify_contract"]["http_status"], 404)
+        self.assertFalse(SNAPSHOT["license_verify_contract"]["active"])
+        self.assertNotIn("access_token", json.dumps(SNAPSHOT))
+
+    def test_schema_matches_offers_and_faq(self) -> None:
+        graph = {node["@type"]: node for node in SCHEMA["@graph"]}
+        self.assertEqual(SCHEMA["@context"], "https://schema.org")
+        self.assertTrue({"Organization", "WebSite", "ItemList", "FAQPage"} <= set(graph))
+        items = graph["ItemList"]["itemListElement"]
+        self.assertEqual(graph["ItemList"]["numberOfItems"], len(items))
+        self.assertEqual(len(items), 4)
+        for idx, (item, ext) in enumerate(zip(items, PRODUCT["extensions"]), start=1):
+            self.assertEqual(item["position"], idx)
+            app = item["item"]
+            self.assertEqual(app["@type"], "SoftwareApplication")
+            self.assertEqual(app["name"], ext["product_name"])
+            self.assertEqual(app["url"], PRODUCT["canonical_url"] + "#" + ext["slug"])
+            self.assertEqual(app["operatingSystem"], "Google Chrome")
+            self.assertTrue(app["isAccessibleForFree"])
+            offer = app["offers"]
+            self.assertEqual(offer["price"], ext["price_usd"].lstrip("$"))
+            self.assertEqual(offer["priceCurrency"], "USD")
+            self.assertEqual(offer["url"], ext["gumroad_url"])
+            self.assertEqual(offer["availability"], "https://schema.org/InStock")
+        schema_faq = [
+            (item["name"], item["acceptedAnswer"]["text"])
+            for item in graph["FAQPage"]["mainEntity"]
+        ]
+        self.assertEqual(schema_faq, [(item["q"], item["a"]) for item in PRODUCT["faq"]])
+        self.assertGreaterEqual(len(schema_faq), 10)
+
+    def test_faq_answers_cover_buyer_questions(self) -> None:
+        faq = PRODUCT["faq"]
+        self.assertGreaterEqual(len(faq), 10)
+        joined = " ".join(item["q"] + " " + item["a"] for item in faq).lower()
+        for phrase in (
+            "leadsnap",
+            "quicksave",
+            "focusguard",
+            "tabvault",
+            "$24",
+            "$29",
+            "$111",
+            "gumroad",
+            "merchant of record",
+            "vat",
+            "chrome.storage.local",
+            "restore pro",
+            "free tier",
+        ):
+            self.assertIn(phrase, joined)
+        for item in faq:
+            self.assertTrue(item["q"].endswith("?"), item["q"])
+            self.assertTrue(45 <= len(item["a"]) <= 480, (item["q"], len(item["a"])))
+
+    def test_comparison_rows_are_real_and_priced(self) -> None:
+        rows = {row["option"]: row for row in PRODUCT["comparison"]["rows"]}
+        self.assertIn("Lifetime Pro via Gumroad (this page)", rows)
+        for name in ("folk CRM (folkX Chrome extension)", "Workona", "Paste", "Session Buddy"):
+            self.assertIn(name, rows)
+        for row in PRODUCT["comparison"]["rows"]:
+            self.assertTrue(row["url"].startswith("https://"), row["option"])
+            self.assertTrue(row["strength"] and row["tradeoff"] and row["pricing"])
+        self.assertEqual(PRODUCT["comparison"]["read_on"], "2026-12-20")
+        self.assertEqual(rows["Session Buddy"]["url"], "https://chromewebstore.google.com/detail/session-buddy/edacconmaakjimmfgnblocblbcdcpbko")
+
+    def test_sample_guides_are_real_pdfs_and_agent_files(self) -> None:
+        llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+        robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        for guide in PRODUCT["sample"]["guides"]:
+            path = ROOT / guide["href"].lstrip("/")
+            self.assertTrue(path.is_file(), guide["href"])
+            self.assertTrue(path.read_bytes().startswith(b"%PDF-1.4"), guide["href"])
+            self.assertIn(guide["label"], llms)
+            self.assertIn(PRODUCT["canonical_url"].rstrip("/") + guide["href"], llms)
+        self.assertEqual(len(PRODUCT["sample"]["guides"]), 4)
+        for token in (
+            PRODUCT["canonical_url"],
+            PRODUCT["secondary_cta"]["url"],
+            PRODUCT["support_email"],
+            "Gumroad",
+            "$24",
+            "$29",
+            "$111",
+        ):
+            self.assertIn(token, llms)
+        for agent in ("OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "Googlebot", "Bingbot", "Applebot"):
+            self.assertIn(f"User-agent: {agent}\nAllow: /", robots, agent)
+        self.assertIn("Sitemap: https://extension-licenses.listingrail.com/sitemap.xml", robots)
+        self.assertIn("<loc>https://extension-licenses.listingrail.com/</loc>", sitemap)
+        for name, content in (
+            ("product.json", json.dumps(PRODUCT, ensure_ascii=False)),
+            ("llms.txt", llms),
+            ("robots.txt", robots),
+            ("sitemap.xml", sitemap),
+            ("README.md", (ROOT / "README.md").read_text(encoding="utf-8")),
+        ):
+            self.assertNotIn("\u2014", content, name)
+            self.assertNotIn("\u2013", content, name)
+        self.assertEqual(verify_site.forbidden_claims(json.dumps(PRODUCT, ensure_ascii=False), "product.json"), [])
+        self.assertEqual(verify_site.verify_data(), [])
+
+
+class SiteTests(unittest.TestCase):
+    @unittest.skipUnless((ROOT / "index.html").is_file(), "UI handoff pending: index.html, styles.css, app.js, og.png and favicon are authored by Codex")
+    def test_rendered_site_passes_verify_site(self) -> None:
+        self.assertEqual(verify_site.verify(), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

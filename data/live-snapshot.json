@@ -1,0 +1,139 @@
+{
+  "captured_on": "2026-12-20",
+  "sources": [
+    "https://api.gumroad.com/v2/products",
+    "https://api.gumroad.com/v2/licenses/verify",
+    "https://benthepythondev.gumroad.com/l/qvbpox",
+    "https://chromewebstore.google.com/"
+  ],
+  "gumroad_products": [
+    {
+      "slug": "leadsnap",
+      "gumroad_product_id": "EQxlRVee3anyO1QBnCsCQg==",
+      "title": "LeadSnap Pro — Lifetime License (Chrome Extension: No-Account Lead Capture & Local CRM)",
+      "price_cents": 2900,
+      "price_usd": "$29",
+      "currency": "USD",
+      "published": true,
+      "url": "https://benthepythondev.gumroad.com/l/qvbpox",
+      "tags": [
+        "chrome extension",
+        "csv export",
+        "freelancer crm",
+        "lead capture",
+        "lifetime license",
+        "local crm",
+        "productivity"
+      ],
+      "sales_count": 0,
+      "page_status": 200,
+      "page_mentions_name_and_price": true
+    },
+    {
+      "slug": "quicksave",
+      "gumroad_product_id": "2fTRR7r9pehr_MQhN1a-dQ==",
+      "title": "QuickSave Pro — Lifetime License (Chrome Extension: Local Clipboard History & /Shortcut Snippets)",
+      "price_cents": 2400,
+      "price_usd": "$24",
+      "currency": "USD",
+      "published": true,
+      "url": "https://benthepythondev.gumroad.com/l/ubzssp",
+      "tags": [
+        "browser tool",
+        "chrome extension",
+        "clipboard manager",
+        "lifetime license",
+        "local first",
+        "productivity",
+        "text snippets"
+      ],
+      "sales_count": 0,
+      "page_status": 200,
+      "page_mentions_name_and_price": true
+    },
+    {
+      "slug": "focusguard",
+      "gumroad_product_id": "iD8XIN9ug8vIvldmMtPgzg==",
+      "title": "FocusGuard Pro — Lifetime License (Chrome Extension: Pomodoro Timer & Break Reminder)",
+      "price_cents": 2900,
+      "price_usd": "$29",
+      "currency": "USD",
+      "published": true,
+      "url": "https://benthepythondev.gumroad.com/l/zvmddp",
+      "tags": [
+        "break reminder",
+        "chrome extension",
+        "focus timer",
+        "lifetime license",
+        "pomodoro timer",
+        "productivity",
+        "time tracking"
+      ],
+      "sales_count": 0,
+      "page_status": 200,
+      "page_mentions_name_and_price": true
+    },
+    {
+      "slug": "tabvault",
+      "gumroad_product_id": "cZbnHOjGP6QosrMaiF8Jag==",
+      "title": "TabVault Pro — Lifetime License (Chrome Extension: Tab Session Manager & Daily Backup)",
+      "price_cents": 2900,
+      "price_usd": "$29",
+      "currency": "USD",
+      "published": true,
+      "url": "https://benthepythondev.gumroad.com/l/jxujuh",
+      "tags": [
+        "chrome extension",
+        "crash recovery",
+        "lifetime license",
+        "productivity",
+        "session manager",
+        "tab groups",
+        "tab manager"
+      ],
+      "sales_count": 0,
+      "page_status": 200,
+      "page_mentions_name_and_price": true
+    }
+  ],
+  "chrome_web_store": [
+    {
+      "slug": "leadsnap",
+      "cws_id": "gbcdideigiiielaaiddamlbdomncabfk",
+      "url": "https://chromewebstore.google.com/detail/gbcdideigiiielaaiddamlbdomncabfk",
+      "status": 200,
+      "title_contains_name": true
+    },
+    {
+      "slug": "quicksave",
+      "cws_id": "mgkildppmolfbbidolkfcocfpnaopiak",
+      "url": "https://chromewebstore.google.com/detail/mgkildppmolfbbidolkfcocfpnaopiak",
+      "status": 200,
+      "title_contains_name": true
+    },
+    {
+      "slug": "focusguard",
+      "cws_id": "flabphbijkcfmdikjjnjhmgepfhmllhn",
+      "url": "https://chromewebstore.google.com/detail/flabphbijkcfmdikjjnjhmgepfhmllhn",
+      "status": 200,
+      "title_contains_name": true
+    },
+    {
+      "slug": "tabvault",
+      "cws_id": "abnclgimbelipkonifmbdbkkelloadmf",
+      "url": "https://chromewebstore.google.com/detail/abnclgimbelipkonifmbdbkkelloadmf",
+      "status": 200,
+      "title_contains_name": true
+    }
+  ],
+  "license_verify_contract": {
+    "slug": "leadsnap",
+    "product_id": "EQxlRVee3anyO1QBnCsCQg==",
+    "probe_key": "00000000-00000000-00000000-00000000",
+    "http_status": 404,
+    "active": false,
+    "reason": "not_found",
+    "response_message": "That license does not exist for the provided product."
+  },
+  "notes": "Public product fields read from Gumroad with Ben’s token; no secret is stored here. Probe license key is a dummy UUID and does not change uses."
+}

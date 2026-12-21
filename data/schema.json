@@ -1,0 +1,242 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://github.com/benthepythondev00#organization",
+      "name": "benthepythondev",
+      "url": "https://github.com/benthepythondev00"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://extension-licenses.listingrail.com/#website",
+      "url": "https://extension-licenses.listingrail.com/",
+      "name": "Chrome Extension Lifetime Licenses",
+      "publisher": {
+        "@id": "https://github.com/benthepythondev00#organization"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://extension-licenses.listingrail.com/#licenses",
+      "name": "Chrome extension lifetime licenses",
+      "numberOfItems": 4,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "SoftwareApplication",
+            "@id": "https://extension-licenses.listingrail.com/#leadsnap",
+            "name": "LeadSnap Pro",
+            "url": "https://extension-licenses.listingrail.com/#leadsnap",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/gbcdideigiiielaaiddamlbdomncabfk"
+            ],
+            "description": "LeadSnap Pro is a one-time $29 lifetime license for our Manifest V3 lead capture and local CRM Chrome extension built for freelancers, consultants, and solo sellers who want to save contacts without a $24-$49/month SaaS CRM subscription.",
+            "applicationCategory": "BrowserApplication",
+            "operatingSystem": "Google Chrome",
+            "isAccessibleForFree": true,
+            "provider": {
+              "@id": "https://github.com/benthepythondev00#organization"
+            },
+            "offers": {
+              "@type": "Offer",
+              "name": "LeadSnap Pro lifetime license",
+              "price": "29",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "url": "https://benthepythondev.gumroad.com/l/qvbpox"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "SoftwareApplication",
+            "@id": "https://extension-licenses.listingrail.com/#quicksave",
+            "name": "QuickSave Pro",
+            "url": "https://extension-licenses.listingrail.com/#quicksave",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/mgkildppmolfbbidolkfcocfpnaopiak"
+            ],
+            "description": "QuickSave Pro is a one-time $24 lifetime license for our local-first Chrome clipboard history manager and /shortcut text snippets extension. Search past copies and paste reusable replies in one click with no account and no cloud upload.",
+            "applicationCategory": "BrowserApplication",
+            "operatingSystem": "Google Chrome",
+            "isAccessibleForFree": true,
+            "provider": {
+              "@id": "https://github.com/benthepythondev00#organization"
+            },
+            "offers": {
+              "@type": "Offer",
+              "name": "QuickSave Pro lifetime license",
+              "price": "24",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "url": "https://benthepythondev.gumroad.com/l/ubzssp"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "SoftwareApplication",
+            "@id": "https://extension-licenses.listingrail.com/#focusguard",
+            "name": "FocusGuard Pro",
+            "url": "https://extension-licenses.listingrail.com/#focusguard",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/flabphbijkcfmdikjjnjhmgepfhmllhn"
+            ],
+            "description": "FocusGuard Pro is a one-time $29 lifetime license for our Manifest V3 Pomodoro timer and break reminder Chrome extension with reliable pause, resume, custom intervals, and weekly focus stats. No account, no cloud sync, no tracking.",
+            "applicationCategory": "BrowserApplication",
+            "operatingSystem": "Google Chrome",
+            "isAccessibleForFree": true,
+            "provider": {
+              "@id": "https://github.com/benthepythondev00#organization"
+            },
+            "offers": {
+              "@type": "Offer",
+              "name": "FocusGuard Pro lifetime license",
+              "price": "29",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "url": "https://benthepythondev.gumroad.com/l/zvmddp"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "SoftwareApplication",
+            "@id": "https://extension-licenses.listingrail.com/#tabvault",
+            "name": "TabVault Pro",
+            "url": "https://extension-licenses.listingrail.com/#tabvault",
+            "sameAs": [
+              "https://chromewebstore.google.com/detail/abnclgimbelipkonifmbdbkkelloadmf"
+            ],
+            "description": "TabVault Pro is a one-time $29 lifetime license for our local-first Chrome tab session manager and tab organizer with native Chrome tab group restore, 15-minute crash-recovery autosave, and daily Downloads JSON backup. No account and no recurring subscription.",
+            "applicationCategory": "BrowserApplication",
+            "operatingSystem": "Google Chrome",
+            "isAccessibleForFree": true,
+            "provider": {
+              "@id": "https://github.com/benthepythondev00#organization"
+            },
+            "offers": {
+              "@type": "Offer",
+              "name": "TabVault Pro lifetime license",
+              "price": "29",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "url": "https://benthepythondev.gumroad.com/l/jxujuh"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://extension-licenses.listingrail.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is included in a Chrome extension lifetime license?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each Gumroad listing unlocks lifetime Pro access for one extension: LeadSnap Pro for $29, QuickSave Pro for $24, FocusGuard Pro for $29 or TabVault Pro for $29. The license is a one-time payment and includes the extension's Activation and Quick-Start Guide PDF. Prices read 2026-12-20."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much do the four lifetime licenses cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "LeadSnap Pro, FocusGuard Pro and TabVault Pro cost $29 each, and QuickSave Pro costs $24, all paid once. Buying all four separately totals $111. Every extension also has a free tier on the Chrome Web Store before you pay anything."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why buy a license through Gumroad instead of the checkout inside the extension?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gumroad acts as Merchant of Record and issues a VAT or sales-tax receipt automatically at checkout, which is useful for company reimbursement and international buyers. Direct Stripe checkout remains inside each extension as the primary checkout, and both grant the same lifetime Pro access."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I install and activate a Pro license bought on Gumroad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install the free extension from the Chrome Web Store link on this page. Open the extension, go to Settings and choose Restore Pro. Enter the email address you used at Gumroad checkout, or reply to your Gumroad receipt with your license key. The included PDF guide repeats these steps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a Gumroad account or a monthly subscription?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No subscription is required. The lifetime license is a single payment, and Gumroad emails the receipt and license key to the address you enter at checkout. There is no recurring charge for the lifetime license."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do the extensions store my data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All four extensions store their data locally in Chrome extension storage (chrome.storage.local) on your computer. They require no account and do not upload leads, clipboard history, timer stats or saved tab sessions to a server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a free version or trial?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. LeadSnap includes a 7-day Pro trial and up to 25 saved leads forever. QuickSave includes 10 clipboard items and 5 text snippets. FocusGuard includes 8 focus sessions per day and unlimited breaks. TabVault includes 5 named sessions, 15-minute autosave, crash recovery and daily Downloads backups."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I get a VAT or sales tax invoice for a Gumroad purchase?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Gumroad acts as Merchant of Record and generates a VAT or sales-tax compliant receipt automatically at checkout. Keep that receipt for expense reports or company reimbursement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which extension should I pick for lead capture, clipboard history, focus or tabs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose LeadSnap for right-click lead capture and a local CRM pipeline, QuickSave for clipboard history and /shortcut text snippets, FocusGuard for Pomodoro focus sessions and break reminders, and TabVault for named tab sessions, native tab groups and daily JSON backups."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a lifetime license expire?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A lifetime license is a one-time purchase that unlocks the Pro features of that extension without a renewal date or monthly fee. Free tiers remain free, and the Pro license adds the limits and features listed for each extension on this page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the system requirements?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each extension installs from the Chrome Web Store and runs in Google Chrome on desktop. Check each extension's Chrome Web Store listing for the current permissions and supported Chrome version."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who do I contact for help or a refund?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Email benthepythondev0@gmail.com with your Gumroad receipt. Gumroad handles payments, receipts and the merchant-of-record steps for Gumroad purchases, and support can help with activation or restore issues."
+          }
+        }
+      ]
+    }
+  ]
+}
