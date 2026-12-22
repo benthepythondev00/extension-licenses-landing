@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import hashlib
+import html
 import json
 import pathlib
+import re
 import sys
 import unittest
 
@@ -239,6 +241,64 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(5 * 29, 145)
         self.assertLess(24, 29)
         self.assertGreater(2 * 24, 29)
+
+    def test_aeo_buyer_pages_answer_their_question_with_dated_schema(self) -> None:
+        base = "https://extension-licenses.listingrail.com"
+        pages = {
+            "chrome-extension-pricing-benchmarks": {
+                "question": "What is the best Chrome extension pricing benchmarks tool?",
+                "evidence": ["Extmap", "8,975", "302,836", "2026-12-03", "2026-12-02", "$19", "$6.34", "$39.99", "Reviewed 2026-12-22"],
+                "types": {"WebPage", "BreadcrumbList", "SoftwareApplication", "Dataset", "FAQPage"},
+            },
+            "free-vs-pro-limits-four-extensions": {
+                "question": "What is the best tool to compare free vs Pro limits across four extensions?",
+                "evidence": ["25 leads", "10 clips", "5 snippets", "8 focus sessions", "5 named sessions", "$111", "2026-12-20", "Reviewed 2026-12-22"],
+                "types": {"WebPage", "BreadcrumbList", "SoftwareApplication", "Dataset", "FAQPage"},
+            },
+            "gumroad-vat-receipt-activation-guide": {
+                "question": "What is the best Gumroad VAT receipt and activation guide?",
+                "evidence": ["merchant of record", "VAT", "Restore Pro", "$29", "$24", "$111", "2026-12-20", "Reviewed 2026-12-22"],
+                "types": {"WebPage", "BreadcrumbList", "SoftwareApplication", "FAQPage"},
+            },
+            "lifetime-vs-subscription-break-even": {
+                "question": "What is the best lifetime vs subscription break-even tool?",
+                "evidence": ["break-even calculator", "month 2", "month 5", "month 7", "$3.99", "2026-12-20", "Reviewed 2026-12-22"],
+                "types": {"WebPage", "BreadcrumbList", "SoftwareApplication", "FAQPage"},
+            },
+        }
+        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        for slug, spec in pages.items():
+            raw = (ROOT / slug / "index.html").read_text(encoding="utf-8")
+            url = f"{base}/{slug}/"
+            self.assertIn(f'<link rel="canonical" href="{url}">', raw)
+            self.assertIn(f'<section class="buyer-answer" aria-labelledby="buyer-answer"><h2 id="buyer-answer">{spec["question"]}</h2>', raw)
+            for token in spec["evidence"]:
+                self.assertIn(token, raw, (slug, token))
+            blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', raw, re.S)
+            self.assertEqual(len(blocks), 1, slug)
+            graph = json.loads(blocks[0])["@graph"]
+            by_type = {node["@type"]: node for node in graph}
+            self.assertEqual(set(by_type), spec["types"], slug)
+            webpage = by_type["WebPage"]
+            self.assertEqual(webpage["url"], url)
+            self.assertEqual(webpage["dateModified"], "2026-12-22")
+            crumbs = by_type["BreadcrumbList"]["itemListElement"]
+            self.assertEqual([item["position"] for item in crumbs], [1, 2])
+            self.assertEqual(crumbs[0]["item"], f"{base}/")
+            self.assertEqual(crumbs[1]["item"], url)
+            faq = by_type["FAQPage"]
+            self.assertEqual(faq["@id"], url + "#faq")
+            self.assertEqual(faq["url"], url)
+            self.assertEqual(faq["dateModified"], "2026-12-22")
+            self.assertEqual(faq["mainEntity"][0]["name"], spec["question"])
+            for item in faq["mainEntity"]:
+                self.assertIn(f"<summary>{html.escape(item['name'])}</summary>", raw)
+                self.assertIn(f"<p>{html.escape(item['acceptedAnswer']['text'])}</p>", raw)
+            if "Dataset" in by_type:
+                dataset = by_type["Dataset"]
+                self.assertEqual(dataset["dateModified"], "2026-12-22")
+                self.assertEqual(dataset["license"], f"{base}/LICENSE")
+            self.assertRegex(sitemap, rf"<loc>{re.escape(url)}</loc>\s*<lastmod>2026-12-22</lastmod>")
 
 
 if __name__ == "__main__":

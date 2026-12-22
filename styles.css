@@ -191,6 +191,8 @@ dd { font-weight: 545 }
 
 .sheet { background: var(--sheet) }
 table { width: 100%; text-align: left; border-collapse: collapse; font-size: 1rem }
+.table-scroll { max-width: 100%; overflow-x: auto }
+.buyer-answer h2 { margin-top: .75rem; font-size: clamp(1.35rem, 2.2vw, 1.85rem); line-height: 1.15; letter-spacing: -.025em }
 caption { text-align: left; color: var(--muted); padding-block: 1.2rem }
 th, td { padding: 1.3rem 1.1rem; vertical-align: top; border-bottom: 1px solid var(--line) }
 thead { background: var(--panel) }
@@ -283,6 +285,11 @@ footer a { display: flex; width: fit-content }
   #compare tr { grid-template-columns: 1fr }
   #compare th { font-size: 1.16rem }
   #compare td:last-child::before { content: "Tradeoff"; display: block; margin-bottom: .35rem; font-weight: 650 }
+  .table-scroll table { width: 100%; font-size: .92rem }
+  .table-scroll th, .table-scroll td { overflow-wrap: normal; word-break: normal; padding: .65rem .45rem }
+  .table-scroll th:first-child { width: auto; min-width: 0 }
+  .table-scroll table:has(tr > :nth-child(5)) { font-size: .8rem }
+  .table-scroll table:has(tr > :nth-child(5)) th, .table-scroll table:has(tr > :nth-child(5)) td { padding: .45rem .25rem }
   footer { grid-template-columns: 1fr; gap: 1rem }
   .guide-groups { grid-template-columns: 1fr; gap: 1.5rem }
 }
