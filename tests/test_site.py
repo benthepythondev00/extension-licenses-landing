@@ -194,6 +194,30 @@ class SiteTests(unittest.TestCase):
     def test_rendered_site_passes_verify_site(self) -> None:
         self.assertEqual(verify_site.verify(), [])
 
+    def test_leadsnap_vs_folk_methodology_block_and_example(self) -> None:
+        text = (ROOT / "leadsnap-vs-folk-crm" / "index.html").read_text(encoding="utf-8")
+        block_start = text.index("<h2>How we compared</h2>")
+        table_start = text.index("<h2>Cost for 1, 2, 3 and 5 seats</h2>")
+        self.assertLess(block_start, table_start)
+        block = text[block_start:table_start]
+        for needle in (
+            "published per-seat price", "data storage location", "export path",
+            "free-tier cap", "VAT receipt handling",
+            'href="https://www.folk.app/pricing"',
+            'href="https://benthepythondev.gumroad.com/l/qvbpox"',
+            'href="https://chromewebstore.google.com/detail/gbcdideigiiielaaiddamlbdomncabfk"',
+            "checked 2026-12-20", "Arithmetic method:",
+            "we publish and sell LeadSnap Pro, and folk is a competitor we do not represent",
+            "5 × $24 × 12 = $1,440 per year", "5 × $29 once = $145 once", "Edge case:",
+        ):
+            self.assertIn(needle, block)
+        self.assertNotIn("\u2014", block)
+        self.assertNotIn("\u2013", block)
+        self.assertEqual(5 * 24 * 12, 1440)
+        self.assertEqual(5 * 29, 145)
+        self.assertLess(24, 29)
+        self.assertGreater(2 * 24, 29)
+
 
 if __name__ == "__main__":
     unittest.main()
