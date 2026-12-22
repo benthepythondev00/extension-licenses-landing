@@ -154,7 +154,13 @@ input[type=checkbox] { margin: 0; width: 1.35rem; height: 1.35rem; accent-color:
 .receipt-total strong { margin-left: auto; font-size: 2.4rem; letter-spacing: -.04em; line-height: 1.1 }
 .note { font-size: .93rem; margin: .85rem 0 .35rem; color: var(--muted) }
 
-#licenses, #compare, #faq, .sheet { padding-block: clamp(4rem, 8vw, 8rem) }
+#licenses, #compare, #guides, #faq, .sheet { padding-block: clamp(4rem, 8vw, 8rem) }
+.guides { display: grid; grid-template-columns: 1fr 2fr; gap: var(--gap); align-items: start }
+.guides h3 { font-size: 1.35rem; line-height: 1.15; letter-spacing: -.025em; margin-bottom: .6rem }
+.guides > div > p { color: var(--muted); margin-top: 1rem }
+.guide-groups { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap) }
+.guide-links { list-style: none; padding: 0; margin: 0 }
+.guide-links a { min-height: 44px; padding-block: .3rem; line-height: 1.32; text-wrap: pretty }
 .extension { padding-block: clamp(2.5rem, 5vw, 5rem); scroll-margin-top: 1rem }
 .extension:last-child { padding-bottom: 0 }
 .extension:nth-of-type(even) { grid-template-columns: 1fr 1.18fr }
@@ -234,7 +240,7 @@ footer a { display: flex; width: fit-content }
 @media (max-width: 62rem) {
   .site-header { flex-wrap: wrap }
   nav { order: 1; width: 100%; justify-content: space-between; gap: .5rem }
-  .intro, .extension, .extension:nth-of-type(even), .samples, #faq { grid-template-columns: 1fr }
+  .intro, .extension, .extension:nth-of-type(even), .samples, #faq, .guides { grid-template-columns: 1fr }
   .pitch { max-width: 46rem }
   .printer, .app-fragment { width: min(100%, 36rem); justify-self: center }
   .extension:nth-of-type(even) figure { order: 0 }
@@ -278,6 +284,7 @@ footer a { display: flex; width: fit-content }
   #compare th { font-size: 1.16rem }
   #compare td:last-child::before { content: "Tradeoff"; display: block; margin-bottom: .35rem; font-weight: 650 }
   footer { grid-template-columns: 1fr; gap: 1rem }
+  .guide-groups { grid-template-columns: 1fr; gap: 1.5rem }
 }
 @media (prefers-color-scheme: dark) {
   :root {

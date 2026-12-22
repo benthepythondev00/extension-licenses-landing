@@ -35,6 +35,7 @@ function receiptTotal(checked, prices) {
 
 function wireReceipt() {
   const receipt = document.querySelector('#receipt');
+  if (!receipt) return;
   const boxes = Array.from(receipt.querySelectorAll('input[name=license]'));
   const prices = boxes.map(box => Number(box.dataset.priceCents));
   const output = document.querySelector('#receipt-total');
@@ -109,15 +110,19 @@ function wireFunnel() {
     });
   }
 
-  const pricing = new IntersectionObserver(entries => {
-    if (entries.some(entry => entry.isIntersecting)) {
-      pricing.disconnect();
-      track('pricing_view');
-    }
-  });
-  pricing.observe(document.querySelector('#pricing'));
+  const pricingEl = document.querySelector('#pricing');
+  if (pricingEl) {
+    const pricing = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        pricing.disconnect();
+        track('pricing_view');
+      }
+    });
+    pricing.observe(pricingEl);
+  }
 
   const host = document.querySelector('#sample-email');
+  if (!host) return;
   host.addEventListener('submit', () => {
     // The widget reads location.href synchronously. Send only attribution and
     // the guide anchor, never unrelated query fields from an inbound URL.

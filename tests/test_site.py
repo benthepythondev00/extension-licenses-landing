@@ -188,6 +188,28 @@ class DataTests(unittest.TestCase):
         self.assertTrue(path.is_file(), path)
         self.assertEqual(path.read_bytes(), key.encode("utf-8"))
 
+    def test_homepage_links_every_sitemap_guide_with_unique_anchors(self) -> None:
+        raw = (ROOT / "index.html").read_text(encoding="utf-8")
+        by_path: dict[str, tuple[dict[str, str], str]] = {}
+        host = "extension-licenses.listingrail.com"
+        for attrs, text in verify_site.anchor_links(raw):
+            parsed = verify_site.urlparse(attrs.get("href", ""))
+            if parsed.netloc not in ("", host):
+                continue
+            by_path.setdefault(parsed.path or "/", (attrs, text))
+        seen_text = set()
+        for path, label in verify_site.EXPECTED_GUIDE_LINKS.items():
+            self.assertIn(path, by_path, path)
+            attrs, text = by_path[path]
+            self.assertEqual(text, label, path)
+            self.assertNotIn("nofollow", attrs.get("rel", "").lower().split(), path)
+            self.assertNotIn(text, seen_text, text)
+            seen_text.add(text)
+        for loc in verify_site.LOC_RE.findall((ROOT / "sitemap.xml").read_text(encoding="utf-8")):
+            if loc == verify_site.PRODUCT["canonical_url"]:
+                continue
+            self.assertIn(verify_site.urlparse(loc).path, by_path, f"sitemap URL orphaned from homepage: {loc}")
+
 
 class SiteTests(unittest.TestCase):
     @unittest.skipUnless((ROOT / "index.html").is_file(), "UI handoff pending: index.html, styles.css, app.js, og.png and favicon are authored by Codex")

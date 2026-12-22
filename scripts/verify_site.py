@@ -54,10 +54,32 @@ REQUIRED_DATA_FILES = [
 ]
 EXPECTED_SLUGS = ("leadsnap", "quicksave", "focusguard", "tabvault")
 EXPECTED_PRICES = {"leadsnap": 2900, "quicksave": 2400, "focusguard": 2900, "tabvault": 2900}
+EXPECTED_GUIDE_LINKS = {
+    "/leadsnap-vs-folk-crm/": "LeadSnap Pro vs folk CRM pricing",
+    "/tabvault-vs-workona/": "TabVault Pro vs Workona",
+    "/tabvault-vs-session-buddy/": "TabVault Pro vs Session Buddy",
+    "/quicksave-vs-paste-clipboard/": "QuickSave Pro vs Paste clipboard",
+    "/leadsnap-csv-export-and-webhook-reference/": "LeadSnap CSV export and webhook reference",
+    "/tabvault-json-backup-reference/": "TabVault JSON backup reference",
+    "/focusguard-pomodoro-schedule-guide/": "FocusGuard Pomodoro schedule guide",
+    "/quicksave-snippets-shortcuts-reference/": "QuickSave snippets and shortcuts reference",
+}
+ANCHOR_RE = re.compile(r"<a\b([^>]*)>(.*?)</a>", re.I | re.S)
+ATTR_RE = re.compile(r"""([a-zA-Z-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')""")
+TAG_RE = re.compile(r"<[^>]+>")
+LOC_RE = re.compile(r"<loc>\s*([^<]+?)\s*</loc>")
 
 
 def norm(text: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(text or "")).strip()
+
+
+def anchor_links(raw: str) -> list[tuple[dict[str, str], str]]:
+    links: list[tuple[dict[str, str], str]] = []
+    for tag, body in ANCHOR_RE.findall(raw):
+        attrs = {name.lower(): (double or single) for name, double, single in ATTR_RE.findall(tag)}
+        links.append((attrs, norm(TAG_RE.sub(" ", body))))
+    return links
 
 
 class Page(HTMLParser):
@@ -327,7 +349,7 @@ def verify() -> list[str]:
         problems.append("missing capture target host")
     if 'id="sample-email"' not in raw:
         problems.append("missing #sample-email host")
-    for section_id in ("intro", "licenses", "pricing", "compare", "faq", "sample"):
+    for section_id in ("intro", "licenses", "pricing", "compare", "guides", "faq", "sample"):
         if section_id not in page.ids:
             problems.append(f"missing section #{section_id}")
     if not page.stylesheets or not any("styles.css" in s for s in page.stylesheets):
@@ -385,6 +407,46 @@ def verify() -> list[str]:
         if "market" in anchor.get("class", "").split():
             if not href.startswith("https://benthepythondev.gumroad.com/"):
                 problems.append(f"a.market must only point to a live Gumroad product: {href}")
+    # Every sitemap page must be reachable from the homepage with unique descriptive anchor text and no nofollow.
+    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    sitemap_paths = []
+    for loc in LOC_RE.findall(sitemap):
+        parsed = urlparse(html.unescape(loc))
+        if parsed.netloc and parsed.netloc != urlparse(PRODUCT["canonical_url"]).netloc:
+            problems.append(f"sitemap URL uses an unexpected host: {loc}")
+            continue
+        path = parsed.path or "/"
+        if path != "/":
+            sitemap_paths.append(path)
+    home_path = urlparse(PRODUCT["canonical_url"]).path or "/"
+    links_by_path: dict[str, list[str]] = {}
+    for attrs, text in anchor_links(raw):
+        href = html.unescape(attrs.get("href", ""))
+        parsed = urlparse(href)
+        if parsed.scheme and parsed.scheme not in ("http", "https"):
+            continue
+        if parsed.netloc and parsed.netloc != urlparse(PRODUCT["canonical_url"]).netloc:
+            continue
+        path = parsed.path or home_path
+        if any(token in ("nofollow", "sponsored", "ugc") for token in attrs.get("rel", "").lower().replace(",", " ").split()):
+            if path != home_path and (path in sitemap_paths or path in EXPECTED_GUIDE_LINKS):
+                problems.append(f"homepage link to sitemap URL must not carry rel nofollow/sponsored/ugc: {path}")
+            continue
+        links_by_path.setdefault(path, []).append(text)
+    for path, label in EXPECTED_GUIDE_LINKS.items():
+        if label not in links_by_path.get(path, []):
+            problems.append(f"homepage missing guide link {label!r} -> {path}")
+    for path in sitemap_paths:
+        if path not in links_by_path:
+            problems.append(f"sitemap URL is orphaned from the homepage: {path}")
+    text_to_paths: dict[str, set[str]] = {}
+    for path in sitemap_paths:
+        for text in set(links_by_path.get(path, [])):
+            if text:
+                text_to_paths.setdefault(text, set()).add(path)
+    for text, paths in text_to_paths.items():
+        if len(paths) > 1:
+            problems.append(f"anchor text {text!r} is reused across sitemap URLs: {sorted(paths)}")
     for img in page.images:
         if not img.get("alt"):
             problems.append(f"image missing alt: {img.get('src', '')}")
