@@ -42,6 +42,7 @@ REQUIRED_DATA_FILES = [
     "robots.txt",
     "sitemap.xml",
     "llms.txt",
+    "3d99dd2f2edc2292aca87ca317612359.txt",
     "README.md",
     "LICENSE",
     "CNAME",
@@ -257,6 +258,9 @@ def verify_data() -> list[str]:
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+    key_path = ROOT / "3d99dd2f2edc2292aca87ca317612359.txt"
+    if key_path.is_file() and key_path.read_bytes() != b"3d99dd2f2edc2292aca87ca317612359":
+        problems.append("IndexNow key file must contain exactly 3d99dd2f2edc2292aca87ca317612359 without a newline")
     for agent in ("Googlebot", "Bingbot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "Applebot"):
         if f"User-agent: {agent}\nAllow: /" not in robots:
             problems.append(f"robots missing {agent} allow rule")

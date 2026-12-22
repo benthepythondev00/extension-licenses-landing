@@ -182,6 +182,12 @@ class DataTests(unittest.TestCase):
         self.assertEqual(verify_site.forbidden_claims(json.dumps(PRODUCT, ensure_ascii=False), "product.json"), [])
         self.assertEqual(verify_site.verify_data(), [])
 
+    def test_indexnow_key_file_exact(self) -> None:
+        key = "3d99dd2f2edc2292aca87ca317612359"
+        path = ROOT / f"{key}.txt"
+        self.assertTrue(path.is_file(), path)
+        self.assertEqual(path.read_bytes(), key.encode("utf-8"))
+
 
 class SiteTests(unittest.TestCase):
     @unittest.skipUnless((ROOT / "index.html").is_file(), "UI handoff pending: index.html, styles.css, app.js, og.png and favicon are authored by Codex")
