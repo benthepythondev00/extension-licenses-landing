@@ -63,6 +63,10 @@ EXPECTED_GUIDE_LINKS = {
     "/tabvault-json-backup-reference/": "TabVault JSON backup reference",
     "/focusguard-pomodoro-schedule-guide/": "FocusGuard Pomodoro schedule guide",
     "/quicksave-snippets-shortcuts-reference/": "QuickSave snippets and shortcuts reference",
+    "/lifetime-vs-subscription-break-even/": "Lifetime vs subscription break-even calculator",
+    "/chrome-extension-pricing-benchmarks/": "Chrome extension pricing benchmarks dataset",
+    "/free-vs-pro-limits-four-extensions/": "Free vs Pro limits for all four extensions",
+    "/gumroad-vat-receipt-activation-guide/": "Gumroad VAT receipt and activation guide",
 }
 ANCHOR_RE = re.compile(r"<a\b([^>]*)>(.*?)</a>", re.I | re.S)
 ATTR_RE = re.compile(r"""([a-zA-Z-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')""")
@@ -420,6 +424,8 @@ def verify() -> list[str]:
             sitemap_paths.append(path)
     home_path = urlparse(PRODUCT["canonical_url"]).path or "/"
     links_by_path: dict[str, list[str]] = {}
+    main_links_by_path: dict[str, list[str]] = {}
+    main_raw = raw.split("</main>", 1)[0]
     for attrs, text in anchor_links(raw):
         href = html.unescape(attrs.get("href", ""))
         parsed = urlparse(href)
@@ -433,12 +439,24 @@ def verify() -> list[str]:
                 problems.append(f"homepage link to sitemap URL must not carry rel nofollow/sponsored/ugc: {path}")
             continue
         links_by_path.setdefault(path, []).append(text)
+    for attrs, text in anchor_links(main_raw):
+        href = html.unescape(attrs.get("href", ""))
+        parsed = urlparse(href)
+        if parsed.scheme and parsed.scheme not in ("http", "https"):
+            continue
+        if parsed.netloc and parsed.netloc != urlparse(PRODUCT["canonical_url"]).netloc:
+            continue
+        if any(token in ("nofollow", "sponsored", "ugc") for token in attrs.get("rel", "").lower().replace(",", " ").split()):
+            continue
+        main_links_by_path.setdefault(parsed.path or home_path, []).append(text)
     for path, label in EXPECTED_GUIDE_LINKS.items():
         if label not in links_by_path.get(path, []):
             problems.append(f"homepage missing guide link {label!r} -> {path}")
     for path in sitemap_paths:
         if path not in links_by_path:
             problems.append(f"sitemap URL is orphaned from the homepage: {path}")
+        elif path not in main_links_by_path:
+            problems.append(f"sitemap URL is linked only outside homepage main content: {path}")
     text_to_paths: dict[str, set[str]] = {}
     for path in sitemap_paths:
         for text in set(links_by_path.get(path, [])):

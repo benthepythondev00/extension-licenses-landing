@@ -212,6 +212,17 @@ class DataTests(unittest.TestCase):
                 continue
             self.assertIn(verify_site.urlparse(loc).path, by_path, f"sitemap URL orphaned from homepage: {loc}")
 
+    def test_homepage_main_content_links_every_guide(self) -> None:
+        raw = (ROOT / "index.html").read_text(encoding="utf-8")
+        main = raw.split("</main>", 1)[0]
+        for path, label in verify_site.EXPECTED_GUIDE_LINKS.items():
+            self.assertIn(f'<a href="{path}">{label}</a>', main, path)
+
+    def test_pseo_pages_close_paragraphs_before_headings(self) -> None:
+        for page in sorted(ROOT.glob("*/index.html")):
+            raw = page.read_text(encoding="utf-8")
+            self.assertNotRegex(raw, r"<p>(?:(?!</p>).)*?<h[1-6]\b", page.parent.name)
+
 
 class SiteTests(unittest.TestCase):
     @unittest.skipUnless((ROOT / "index.html").is_file(), "UI handoff pending: index.html, styles.css, app.js, og.png and favicon are authored by Codex")
